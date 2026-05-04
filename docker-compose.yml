@@ -1,0 +1,7 @@
+services:
+  reti-verifier:
+    build: .
+    container_name: reti_verification_env
+    volumes:
+      - ./artifact/python-tools/test-logs:/app/artifact/python-tools/test-logs
+    tty: true

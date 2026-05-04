@@ -1,0 +1,122 @@
+[10:40:12] [INFO] Starting Test Suite using CLI: dist/cli.js
+[10:40:12] [INFO] Generating 50 SAFE fuzzing tests (Register Mode)...
+[10:40:12] [INFO] Generating 50 BUG-HUNTING tests (Negative Immediates)...
+[10:40:12] [INFO] ----------------------------------------
+[10:40:12] [INFO] Manual Simple Default Behaviour Tests
+[10:40:12] [INFO] Basic Addition: [10 + 5]: PASS (ACC = 15)
+[10:40:12] [INFO] Silent Overflow: [-1 + 1]: PASS (ACC = 0)
+[10:40:12] [INFO] Negative Result: [10 - 20]: PASS (ACC = -10)
+[10:40:13] [INFO] Division by Zero: [100 / 0]: PASS (ACC = 0)
+[10:40:13] [INFO] Sign Ext (-1): [LOADI ACC -1]: PASS (ACC = -1)
+[10:40:13] [INFO] Sign Ext (Max 22bit): [LOADI ACC 2097151]: PASS (ACC = 2097151)
+[10:40:13] [INFO] Sign Ext Boundary (Neg): [LOADI ACC -2097152]: PASS (ACC = -2097152)
+[10:40:13] [INFO] Memory Store/Load: PASS (ACC = 42)
+[10:40:13] [INFO] Memory Out of Bounds: [STORE ACC 6000]: PASS (Expected Crash occurred)
+[10:40:13] [INFO] Bitwise AND: [-1 & 15]: PASS (ACC = 15)
+[10:40:13] [INFO] Bitwise XOR: [15 ^ 15]: PASS (ACC = 0)
+[10:40:13] [INFO] ----------------------------------------
+[10:40:13] [INFO] Running 50 Safe Tests
+[10:40:13] [INFO] SafeFuzz #1 [ADD ACC=-914398 IN1=-711325]: PASS (ACC = -1625723)
+[10:40:13] [INFO] SafeFuzz #2 [OPLUS ACC=-1587182 IN1=1200272]: PASS (ACC = -681854)
+[10:40:13] [INFO] SafeFuzz #3 [SUB ACC=146768 IN1=-444758]: PASS (ACC = 591526)
+[10:40:13] [INFO] SafeFuzz #4 [OPLUS ACC=-1099393 IN1=1331465]: PASS (ACC = -300938)
+[10:40:14] [INFO] SafeFuzz #5 [OPLUS ACC=-1616410 IN1=1761697]: PASS (ACC = -150457)
+[10:40:14] [INFO] SafeFuzz #6 [MULT ACC=1066934 IN1=-989332]: PASS (ACC = 1010006728)
+[10:40:14] [INFO] SafeFuzz #7 [OPLUS ACC=-977895 IN1=203245]: PASS (ACC = -913932)
+[10:40:14] [INFO] SafeFuzz #8 [MULT ACC=-288809 IN1=295113]: PASS (ACC = 668055503)
+[10:40:14] [INFO] SafeFuzz #9 [AND ACC=600324 IN1=-629067]: PASS (ACC = 8196)
+[10:40:14] [INFO] SafeFuzz #10 [AND ACC=123328 IN1=-1736195]: PASS (ACC = 98752)
+[10:40:14] [INFO] SafeFuzz #11 [AND ACC=1001501 IN1=-1225385]: PASS (ACC = 870421)
+[10:40:14] [INFO] SafeFuzz #12 [ADD ACC=-628958 IN1=-347964]: PASS (ACC = -976922)
+[10:40:14] [INFO] SafeFuzz #13 [AND ACC=1721614 IN1=1314900]: PASS (ACC = 1048580)
+[10:40:14] [INFO] SafeFuzz #14 [AND ACC=581650 IN1=-412655]: PASS (ACC = 565264)
+[10:40:14] [INFO] SafeFuzz #15 [MULT ACC=1276094 IN1=1820530]: PASS (ACC = -409897316)
+[10:40:14] [INFO] SafeFuzz #16 [MULT ACC=-967160 IN1=-728352]: PASS (ACC = 58283776)
+[10:40:14] [INFO] SafeFuzz #17 [SUB ACC=-1840069 IN1=624452]: PASS (ACC = -2464521)
+[10:40:14] [INFO] SafeFuzz #18 [ADD ACC=447025 IN1=1518040]: PASS (ACC = 1965065)
+[10:40:15] [INFO] SafeFuzz #19 [SUB ACC=1336631 IN1=-2027933]: PASS (ACC = 3364564)
+[10:40:15] [INFO] SafeFuzz #20 [OPLUS ACC=-1068852 IN1=1757741]: PASS (ACC = -695583)
+[10:40:15] [INFO] SafeFuzz #21 [DIV ACC=1357134 IN1=-924037]: PASS (ACC = -1)
+[10:40:15] [INFO] SafeFuzz #22 [SUB ACC=1439279 IN1=259633]: PASS (ACC = 1179646)
+[10:40:15] [INFO] SafeFuzz #23 [DIV ACC=-172450 IN1=528666]: PASS (ACC = 0)
+[10:40:15] [INFO] SafeFuzz #24 [SUB ACC=1803906 IN1=627881]: PASS (ACC = 1176025)
+[10:40:15] [INFO] SafeFuzz #25 [SUB ACC=545148 IN1=-620506]: PASS (ACC = 1165654)
+[10:40:15] [INFO] SafeFuzz #26 [MULT ACC=-96774 IN1=662650]: PASS (ACC = 297218340)
+[10:40:15] [INFO] SafeFuzz #27 [OPLUS ACC=779774 IN1=655067]: PASS (ACC = 138021)
+[10:40:15] [INFO] SafeFuzz #28 [MULT ACC=1684202 IN1=1191040]: PASS (ACC = 202222848)
+[10:40:15] [INFO] SafeFuzz #29 [OPLUS ACC=-714055 IN1=-1617251]: PASS (ACC = 1198116)
+[10:40:15] [INFO] SafeFuzz #30 [MULT ACC=-631345 IN1=-2057433]: PASS (ACC = 1869913993)
+[10:40:15] [INFO] SafeFuzz #31 [ADD ACC=1783433 IN1=507029]: PASS (ACC = 2290462)
+[10:40:16] [INFO] SafeFuzz #32 [ADD ACC=712156 IN1=-1247215]: PASS (ACC = -535059)
+[10:40:16] [INFO] SafeFuzz #33 [ADD ACC=-1746954 IN1=230863]: PASS (ACC = -1516091)
+[10:40:16] [INFO] SafeFuzz #34 [SUB ACC=-1570498 IN1=-210834]: PASS (ACC = -1359664)
+[10:40:16] [INFO] SafeFuzz #35 [OPLUS ACC=1049118 IN1=-78254]: PASS (ACC = -1127348)
+[10:40:16] [INFO] SafeFuzz #36 [DIV ACC=-220095 IN1=1857234]: PASS (ACC = 0)
+[10:40:16] [INFO] SafeFuzz #37 [MULT ACC=-1496392 IN1=-935483]: PASS (ACC = -310061160)
+[10:40:16] [INFO] SafeFuzz #38 [ADD ACC=2014867 IN1=-1598212]: PASS (ACC = 416655)
+[10:40:16] [INFO] SafeFuzz #39 [AND ACC=-1456434 IN1=1443401]: PASS (ACC = 1608)
+[10:40:16] [INFO] SafeFuzz #40 [OPLUS ACC=-1586598 IN1=-690837]: PASS (ACC = 1228593)
+[10:40:16] [INFO] SafeFuzz #41 [AND ACC=1621858 IN1=-1890589]: PASS (ACC = 9826)
+[10:40:16] [INFO] SafeFuzz #42 [DIV ACC=-2043304 IN1=-1635102]: PASS (ACC = 1)
+[10:40:16] [INFO] SafeFuzz #43 [AND ACC=169156 IN1=209376]: PASS (ACC = 135360)
+[10:40:16] [INFO] SafeFuzz #44 [MULT ACC=274904 IN1=533375]: PASS (ACC = 598032936)
+[10:40:17] [INFO] SafeFuzz #45 [OPLUS ACC=-740369 IN1=-1165891]: PASS (ACC = 1738322)
+[10:40:17] [INFO] SafeFuzz #46 [DIV ACC=2011928 IN1=1480885]: PASS (ACC = 1)
+[10:40:17] [INFO] SafeFuzz #47 [OPLUS ACC=683438 IN1=-370442]: PASS (ACC = -1034920)
+[10:40:17] [INFO] SafeFuzz #48 [SUB ACC=-1172217 IN1=1956932]: PASS (ACC = -3129149)
+[10:40:17] [INFO] SafeFuzz #49 [OPLUS ACC=-32088 IN1=634138]: PASS (ACC = -643150)
+[10:40:17] [INFO] SafeFuzz #50 [ADD ACC=-1708066 IN1=-285227]: PASS (ACC = -1993293)
+[10:40:17] [INFO] ----------------------------------------
+[10:40:17] [INFO] Running 50 Bugs Provoking Tests
+[10:40:17] [ERROR] BugHunt #1 [OPLUSI ACC=-425 -84]: FAIL (Expected ACC 507, got -425), Generated Opcodes: ['0x70DFFE57', '0xFFFFFFAC']
+[10:40:17] [ERROR] BugHunt #2 [ADDI ACC=-802 -612]: FAIL (Expected ACC -1414, got -802), Generated Opcodes: ['0x70DFFCDE', '0xFFFFFD9C']
+[10:40:17] [ERROR] BugHunt #3 [ADDI ACC=395 -950]: FAIL (Expected ACC -555, got 395), Generated Opcodes: ['0x70E0018B', '0xFFFFFC4A']
+[10:40:17] [ERROR] BugHunt #4 [SUBI ACC=-814 -659]: FAIL (Expected ACC -155, got -814), Generated Opcodes: ['0x70DFFCD2', '0xFFFFFD6D']
+[10:40:18] [ERROR] BugHunt #5 [SUBI ACC=-189 -290]: FAIL (Expected ACC 101, got -189), Generated Opcodes: ['0x70DFFF43', '0xFFFFFEDE']
+[10:40:18] [ERROR] BugHunt #6 [ANDI ACC=196 -152]: FAIL (Expected ACC 64, got 196), Generated Opcodes: ['0x70E000C4', '0xFFFFFF68']
+[10:40:18] [ERROR] BugHunt #7 [MULTI ACC=866 -827]: FAIL (Expected ACC -716182, got 866), Generated Opcodes: ['0x70E00362', '0xFFFFFCC5']
+[10:40:18] [ERROR] BugHunt #8 [ADDI ACC=-145 -89]: FAIL (Expected ACC -234, got -145), Generated Opcodes: ['0x70DFFF6F', '0xFFFFFFA7']
+[10:40:18] [ERROR] BugHunt #9 [ADDI ACC=-7 -604]: FAIL (Expected ACC -611, got -7), Generated Opcodes: ['0x70DFFFF9', '0xFFFFFDA4']
+[10:40:18] [ERROR] BugHunt #10 [ANDI ACC=-730 -803]: FAIL (Expected ACC -1020, got -730), Generated Opcodes: ['0x70DFFD26', '0xFFFFFCDD']
+[10:40:18] [ERROR] BugHunt #11 [ADDI ACC=-267 -365]: FAIL (Expected ACC -632, got -267), Generated Opcodes: ['0x70DFFEF5', '0xFFFFFE93']
+[10:40:18] [ERROR] BugHunt #12 [ADDI ACC=-487 -934]: FAIL (Expected ACC -1421, got -487), Generated Opcodes: ['0x70DFFE19', '0xFFFFFC5A']
+[10:40:18] [ERROR] BugHunt #13 [ADDI ACC=743 -329]: FAIL (Expected ACC 414, got 743), Generated Opcodes: ['0x70E002E7', '0xFFFFFEB7']
+[10:40:18] [ERROR] BugHunt #14 [OPLUSI ACC=372 -561]: FAIL (Expected ACC -837, got 372), Generated Opcodes: ['0x70E00174', '0xFFFFFDCF']
+[10:40:18] [ERROR] BugHunt #15 [ADDI ACC=972 -327]: FAIL (Expected ACC 645, got 972), Generated Opcodes: ['0x70E003CC', '0xFFFFFEB9']
+[10:40:18] [ERROR] BugHunt #16 [ANDI ACC=-563 -42]: FAIL (Expected ACC -572, got -563), Generated Opcodes: ['0x70DFFDCD', '0xFFFFFFD6']
+[10:40:19] [ERROR] BugHunt #17 [ADDI ACC=-575 -661]: FAIL (Expected ACC -1236, got -575), Generated Opcodes: ['0x70DFFDC1', '0xFFFFFD6B']
+[10:40:19] [ERROR] BugHunt #18 [DIVI ACC=-365 -10]: FAIL (Expected ACC 36, got -365), Generated Opcodes: ['0x70DFFE93', '0xFFFFFFF6']
+[10:40:19] [ERROR] BugHunt #19 [ADDI ACC=724 -618]: FAIL (Expected ACC 106, got 724), Generated Opcodes: ['0x70E002D4', '0xFFFFFD96']
+[10:40:19] [ERROR] BugHunt #20 [MULTI ACC=477 -346]: FAIL (Expected ACC -165042, got 477), Generated Opcodes: ['0x70E001DD', '0xFFFFFEA6']
+[10:40:19] [ERROR] BugHunt #21 [MULTI ACC=-565 -149]: FAIL (Expected ACC 84185, got -565), Generated Opcodes: ['0x70DFFDCB', '0xFFFFFF6B']
+[10:40:19] [ERROR] BugHunt #22 [DIVI ACC=771 -379]: FAIL (Expected ACC -2, got 771), Generated Opcodes: ['0x70E00303', '0xFFFFFE85']
+[10:40:19] [ERROR] BugHunt #23 [ADDI ACC=886 -340]: FAIL (Expected ACC 546, got 886), Generated Opcodes: ['0x70E00376', '0xFFFFFEAC']
+[10:40:19] [ERROR] BugHunt #24 [ANDI ACC=-499 -623]: FAIL (Expected ACC -1023, got -499), Generated Opcodes: ['0x70DFFE0D', '0xFFFFFD91']
+[10:40:19] [ERROR] BugHunt #25 [ADDI ACC=-99 -730]: FAIL (Expected ACC -829, got -99), Generated Opcodes: ['0x70DFFF9D', '0xFFFFFD26']
+[10:40:19] [ERROR] BugHunt #26 [MULTI ACC=872 -94]: FAIL (Expected ACC -81968, got 872), Generated Opcodes: ['0x70E00368', '0xFFFFFFA2']
+[10:40:19] [ERROR] BugHunt #27 [ANDI ACC=578 -959]: FAIL (Expected ACC 64, got 578), Generated Opcodes: ['0x70E00242', '0xFFFFFC41']
+[10:40:19] [ERROR] BugHunt #28 [MULTI ACC=-230 -265]: FAIL (Expected ACC 60950, got -230), Generated Opcodes: ['0x70DFFF1A', '0xFFFFFEF7']
+[10:40:19] [ERROR] BugHunt #29 [ADDI ACC=979 -23]: FAIL (Expected ACC 956, got 979), Generated Opcodes: ['0x70E003D3', '0xFFFFFFE9']
+[10:40:20] [ERROR] BugHunt #30 [ANDI ACC=-101 -645]: FAIL (Expected ACC -741, got -101), Generated Opcodes: ['0x70DFFF9B', '0xFFFFFD7B']
+[10:40:20] [ERROR] BugHunt #31 [DIVI ACC=64 -478]: FAIL (Expected ACC 0, got 64), Generated Opcodes: ['0x70E00040', '0xFFFFFE22']
+[10:40:20] [INFO] BugHunt #32 [ANDI ACC=-984 -386]: PASS (ACC = -984)
+[10:40:20] [ERROR] BugHunt #33 [DIVI ACC=288 -951]: FAIL (Expected ACC 0, got 288), Generated Opcodes: ['0x70E00120', '0xFFFFFC49']
+[10:40:20] [ERROR] BugHunt #34 [ANDI ACC=-268 -823]: FAIL (Expected ACC -832, got -268), Generated Opcodes: ['0x70DFFEF4', '0xFFFFFCC9']
+[10:40:20] [ERROR] BugHunt #35 [MULTI ACC=231 -946]: FAIL (Expected ACC -218526, got 231), Generated Opcodes: ['0x70E000E7', '0xFFFFFC4E']
+[10:40:20] [ERROR] BugHunt #36 [MULTI ACC=7 -916]: FAIL (Expected ACC -6412, got 7), Generated Opcodes: ['0x70E00007', '0xFFFFFC6C']
+[10:40:20] [ERROR] BugHunt #37 [MULTI ACC=-335 -805]: FAIL (Expected ACC 269675, got -335), Generated Opcodes: ['0x70DFFEB1', '0xFFFFFCDB']
+[10:40:20] [ERROR] BugHunt #38 [ANDI ACC=101 -18]: FAIL (Expected ACC 100, got 101), Generated Opcodes: ['0x70E00065', '0xFFFFFFEE']
+[10:40:20] [ERROR] BugHunt #39 [DIVI ACC=-582 -55]: FAIL (Expected ACC 10, got -582), Generated Opcodes: ['0x70DFFDBA', '0xFFFFFFC9']
+[10:40:20] [ERROR] BugHunt #40 [SUBI ACC=-27 -368]: FAIL (Expected ACC 341, got -27), Generated Opcodes: ['0x70DFFFE5', '0xFFFFFE90']
+[10:40:21] [ERROR] BugHunt #41 [ANDI ACC=-857 -535]: FAIL (Expected ACC -863, got -857), Generated Opcodes: ['0x70DFFCA7', '0xFFFFFDE9']
+[10:40:21] [ERROR] BugHunt #42 [ADDI ACC=-715 -459]: FAIL (Expected ACC -1174, got -715), Generated Opcodes: ['0x70DFFD35', '0xFFFFFE35']
+[10:40:21] [ERROR] BugHunt #43 [MULTI ACC=-77 -53]: FAIL (Expected ACC 4081, got -77), Generated Opcodes: ['0x70DFFFB3', '0xFFFFFFCB']
+[10:40:21] [ERROR] BugHunt #44 [DIVI ACC=956 -225]: FAIL (Expected ACC -4, got 956), Generated Opcodes: ['0x70E003BC', '0xFFFFFF1F']
+[10:40:21] [ERROR] BugHunt #45 [OPLUSI ACC=141 -168]: FAIL (Expected ACC -43, got 141), Generated Opcodes: ['0x70E0008D', '0xFFFFFF58']
+[10:40:21] [ERROR] BugHunt #46 [MULTI ACC=796 -857]: FAIL (Expected ACC -682172, got 796), Generated Opcodes: ['0x70E0031C', '0xFFFFFCA7']
+[10:40:21] [ERROR] BugHunt #47 [ANDI ACC=859 -795]: FAIL (Expected ACC 65, got 859), Generated Opcodes: ['0x70E0035B', '0xFFFFFCE5']
+[10:40:21] [ERROR] BugHunt #48 [ANDI ACC=932 -834]: FAIL (Expected ACC 164, got 932), Generated Opcodes: ['0x70E003A4', '0xFFFFFCBE']
+[10:40:21] [ERROR] BugHunt #49 [ADDI ACC=-171 -307]: FAIL (Expected ACC -478, got -171), Generated Opcodes: ['0x70DFFF55', '0xFFFFFECD']
+[10:40:21] [ERROR] BugHunt #50 [SUBI ACC=-474 -773]: FAIL (Expected ACC 299, got -474), Generated Opcodes: ['0x70DFFE26', '0xFFFFFCFB']
+[10:40:21] [INFO] ----------------------------------------
+[10:40:21] [INFO] Result: 62/111 tests passed.

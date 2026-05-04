@@ -1,0 +1,130 @@
+:root {
+  --vscode-background: var(--vscode-editor-background);
+  --vscode-foreground: var(--vscode-editor-foreground);
+  --vscode-button-background: var(--vscode-button-background);
+  --vscode-button-foreground: var(--vscode-button-foreground);
+  --vscode-table-border: var(--vscode-editorWidget-border);
+  --vscode-selection-background: var(--vscode-editor-selectionBackground);
+  --vscode-hover-background: var(--vscode-list-hoverBackground);
+  --vscode-accent-color: var(--vscode-activityBar-background);
+}
+
+body, html {
+  text-align: center;
+  background-color: var(--vscode-background);
+  color: var(--vscode-foreground);
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+#quizTable, .table-explanation {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  color: var(--vscode-foreground);
+}
+
+#quizTable td, #quizTable th, .table-explanation td, .table-explanation th {
+  border: 1px solid var(--vscode-table-border);
+  padding: 8px;
+}
+
+#quizTable tr:nth-child(odd), .table-explanation tr:nth-child(odd) {
+  background-color: var(--vscode-hover-background);
+}
+
+#quizTable tr:nth-child(even), .table-explanation tr:nth-child(even) {
+  background-color: darken(var(--vscode-hover-background), 20%);
+}
+
+#quizTable tr:hover, .table-explanation tr:hover {
+  opacity: 0.7;
+}
+
+#quizTable th, .table-explanation th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+
+#quizTable td, .table-explanation td {
+  color: var(--vscode-foreground);  
+}
+
+select.custom-select {
+  width: auto;
+  font-size: 1.15rem;
+  padding: 0.5em 0.5em;
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-repeat: no-repeat;
+  background-position: right 0.7em top 50%;
+  background-size: 1em;
+}
+
+select.custom-select:hover {
+  opacity: 0.8;
+}
+
+select.custom-select option {
+  background-color: var(--vscode-hover-background);
+  color: var(--vscode-foreground);
+}
+
+.check-button, #button-reload {
+  font-size: 1.15rem;
+  padding: 0.5em 0.5em;
+  margin: 5px;
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.check-button:hover, #button-reload:hover {
+  opacity: 0.7;
+}
+
+.solution-input {
+  margin-top: 10px;
+  font-size: 1.15rem;
+  padding: 0.5em 0.5em;
+  width: 20%;
+  max-width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: var(--vscode-background);
+  color: var(--vscode-foreground);
+}
+
+.solution-input:hover {
+  opacity: 0.7;
+}
+
+.code-cell {
+  max-width: 600px;
+  width: 30%;
+}
+
+.result-cell {
+  text-align: center;
+  width: 2%;
+}
+
+.editable {
+  display: inline-block;
+  width: 1.2ch;
+  height: max-content;
+  border-bottom: 1px solid #ccc;
+  border-radius: 2px;
+  font-size: 1em;
+  line-height: 1em;
+  vertical-align: bottom;
+  text-align: bottom;
+}

@@ -1,0 +1,73 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "ReTI",
+	"patterns": [
+		{
+			"include": "#instructions"
+		},
+		{
+			"include": "#registers"
+		},
+		{
+			"include": "#comments"
+		},
+		{
+			"include": "#numbers"
+		}
+	],
+	"repository": {
+		"instructions": {
+			"patterns": [
+				{
+					"name": "keyword.control.move",
+					"match": "(?i)(?<=(^|\\s))MOVE(?!(\\w|>|=|≥|<|≠|≤))"
+				},
+				{
+					"name": "keyword.control.store",
+					"match": "(?i)(?<=(^|\\s))STORE(IN|IN|IN1|IN2)?(?!(\\w|>|=|≥|<|≠|≤))"
+				},
+				{
+					"name": "keyword.control.load",
+					"match": "(?i)(?<=(^|\\s))LOAD(I|IN|IN1|IN2)?(?!(\\w|>|=|≥|<|≠|≤))"
+				},
+				{
+					"name": "keyword.control.jump",
+					"match": "(?i)(?<=(^|\\s))JUMP(?:!=|<=|>=|>|=|≥|<|≠|≤|lt|eq|leq|gt|geq|neq)?(?!(\\w|>|=|≥|<|≠|≤))"
+				},
+				{
+					"name": "keyword.control.single",
+					"match": "(?i)(?<=(^|\\s))(NOP|RTI|INT)(?!(\\w|>|=|≥|<|≠|≤))"
+				},
+				{
+					"name": "keyword.control.compute",
+					"match": "(?i)(?<=(^|\\s))(ADD|SUB|OPLUS|AND|OR)(?:I)?(?!(\\w|>|=|≥|<|≠|≤))"
+				}
+			]
+		},
+		"registers": {
+			"patterns": [
+				{
+					"name": "registers.reti",
+					"match": "(?i)(?<=(^|\\s))(ACC|IN1|IN2|PC|SP|CS|DS|BAF)(?!(\\w|>|=|≥|<|≠|≤))"
+				}
+			]
+		},
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.reti",
+					"match": ";.*$"
+				}
+			]
+		},
+		"numbers": {
+			"patterns": [
+				{
+					"name": "constant.numeric.reti",
+					"match": "(?<=(^|\\s))-?\\d+(?!(\\w|>|=|≥|<|≠|≤))"
+				}
+			]
+		}
+	},
+	"scopeName": "source.reti"
+}

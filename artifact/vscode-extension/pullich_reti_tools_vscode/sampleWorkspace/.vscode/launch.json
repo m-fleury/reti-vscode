@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ReTI: Debug Program with ISRs",
+      "type": "reti",
+      "request": "launch",
+      "program": "${workspaceFolder}/testisrs.reti",
+      "isrprogram": "${workspaceFolder}/isrs.reti",
+      "stopOnEntry": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "sourceMap": true,
+    "moduleResolution": "node",
+    "strict": true,
+    "skipLibCheck": true,            
+    "esModuleInterop": true,    
+    "baseUrl": ".",             
+    "paths": {
+      "vscode": ["./vscode-mock.ts"] 
+    },
+    "outDir": "./dist"          
+  },
+  "include": [
+    "cli.ts",
+    "vscode-mock.ts",
+    "assets/**/*"              
+  ]
+}

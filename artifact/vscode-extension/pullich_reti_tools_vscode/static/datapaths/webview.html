@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Tuvia Navon">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src {{cspSource}} https:; script-src {{cspSource}} 'unsafe-inline' 'unsafe-eval'; style-src {{cspSource}} 'unsafe-inline';">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1e1e1e;
+            overflow: hidden;
+        }
+
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #canvas {
+            background-color: #222;
+            width: 100%;
+            height: 100%;
+        }
+
+        #status-bar {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            border-left: 5px solid #0057e7;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .phase-label {
+            color: #ffa700;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="status-bar">
+        <span id="instr-text">Waiting for start...</span>
+        <span id="phase-text" class="phase-label"></span>
+    </div>
+    <div id="canvas-container">
+        <div id="canvas"></div>
+    </div>
+
+    <script src="{{konvaUri}}"></script>
+
+    <script type="module">
+        /**
+         * @typedef {Object} ReTI_os_VisualizationState
+         * @property {'os'} mode
+         * @property {number[]} registers
+         * @property {number} [currentInstruction]
+         * @property {(number | null)[]} sram
+         * @property {(number | null)[]} eprom
+         * @property {number[]} uart
+         * @property {number} phase
+         * @property {boolean} showDetailedPhases
+         */
+
+        /**
+         * @typedef {Object} ReTI_ti_VisualizationState
+         * @property {'ti'} mode
+         * @property {number[]} registers
+         * @property {number[]} memory
+         * @property {number} phase
+         * @property {boolean} showDetailedPhases
+         */
+
+        /**
+         * @typedef {Object} WebviewMessage
+         * @property {'update' | 'init' | 'ready'} command
+         * @property {ReTI_os_VisualizationState | ReTI_ti_VisualizationState} payload
+         */
+
+        import { setup, updateData } from '{{giehlCanvasUri}}';
+
+        try {
+            const vscode = acquireVsCodeApi();
+
+            window.onload = () => {
+
+                if (typeof setup === 'function') {
+                    setup();
+                } else {
+                    console.error("Webview: setup() Funktion fehlt!");
+                }
+
+                vscode.postMessage({ command: 'ready' });
+            };
+
+            window.addEventListener('message', event => {
+                /** @type {WebviewMessage} */
+                const state = event.data;
+
+                if (state.mode === 'os') {
+                    if (typeof updateData === 'function') {
+                        updateData(state);
+                    } else {
+                        console.error("Webview: updateData() Funktion fehlt!");
+                    }
+                } else if (state.mode === 'ti') {
+                    console.log("TI-Modus empfangen, aber Visualisierung nicht implementiert.");
+                }
+    
+            });
+
+        } catch (err) {
+            console.error("Webview: Fehler im Skript:", err);
+            document.body.innerHTML = `<h3 style="color:red">Fehler: ${err.message}</h3>`;
+        }
+    </script>
+</body>
+
+</html>

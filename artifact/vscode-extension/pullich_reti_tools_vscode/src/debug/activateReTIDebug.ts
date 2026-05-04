@@ -1,0 +1,284 @@
+/**
+ * Based on code from vscode-mock-debug by Microsoft Corporation,
+ * Modified by Malte Pullich (c) 2025.
+ * Modified by Tuvia Navon (c) 2026.
+ * * Summary of Changes:
+ * - added functions for data exchange with visualizer panel
+ */
+
+'use strict';
+
+import * as vscode from 'vscode';
+import { WorkspaceFolder, DebugConfiguration, ProviderResult, CancellationToken } from 'vscode';
+import { ReTIDebugSession } from './retiDebugSession';
+import { FileAccessor } from './retiRuntime';
+// === START MODIFICATION [Tuvia Navon ]===
+import { VisualizerPanel } from '../ui/dataPathsPanel';
+import { ReTIState } from '../reti/ReTIInterfaces';
+// === END MODIFICATION [Tuvia Navon ]===
+
+export function activateReTIDebug(context: vscode.ExtensionContext, factory?: vscode.DebugAdapterDescriptorFactory) {
+
+	context.subscriptions.push(
+		vscode.commands.registerCommand('reti.debug.runEditorContents', (resource: vscode.Uri) => {
+			let targetResource = resource;
+			if (!targetResource && vscode.window.activeTextEditor) {
+				targetResource = vscode.window.activeTextEditor.document.uri;
+			}
+			if (targetResource) {
+				vscode.debug.startDebugging(undefined, {
+					type: 'reti',
+					name: 'Run File',
+					request: 'launch',
+					program: targetResource.fsPath,
+				},
+					{ noDebug: true }
+				);
+			}
+		}),
+		vscode.commands.registerCommand('reti.debug.debugEditorContents', (resource: vscode.Uri) => {
+			let targetResource = resource;
+			if (!targetResource && vscode.window.activeTextEditor) {
+				targetResource = vscode.window.activeTextEditor.document.uri;
+			}
+			if (targetResource) {
+				vscode.debug.startDebugging(undefined, {
+					type: 'reti',
+					name: 'Debug File',
+					request: 'launch',
+					program: targetResource.fsPath,
+					stopOnEntry: true
+				});
+			}
+		}),
+		vscode.commands.registerCommand('reti.debug.toggleFormatting', (variable) => {
+			const ds = vscode.debug.activeDebugSession;
+			if (ds) {
+				ds.customRequest('toggleFormatting');
+			}
+		})
+	);
+
+	context.subscriptions.push(vscode.commands.registerCommand('reti.debug.getProgramName', config => {
+		return vscode.window.showInputBox({
+			placeHolder: "Please enter the name of a reti file in the workspace folder",
+			value: "test.reti"
+		});
+	}));
+
+	const provider = new ReTIConfigurationProvider();
+	context.subscriptions.push(vscode.debug.registerDebugConfigurationProvider('reti', provider));
+
+	context.subscriptions.push(vscode.debug.registerDebugConfigurationProvider('reti', {
+		provideDebugConfigurations(folder: WorkspaceFolder | undefined): ProviderResult<DebugConfiguration[]> {
+			return [
+				{
+					name: "Dynamic Launch",
+					request: "launch",
+					type: "reti",
+					program: "${file}"
+				},
+				{
+					name: "Another Dynamic Launch",
+					request: "launch",
+					type: "reti",
+					program: "${file}"
+				},
+				{
+					name: "ReTI Launch",
+					request: "launch",
+					type: "reti",
+					program: "${file}"
+				}
+			];
+		}
+	}, vscode.DebugConfigurationProviderTriggerKind.Dynamic));
+
+	if (!factory) {
+		factory = new InlineDebugAdapterFactory();
+	}
+	context.subscriptions.push(vscode.debug.registerDebugAdapterDescriptorFactory('reti', factory));
+	if ('dispose' in factory && typeof factory.dispose === 'function') {
+		context.subscriptions.push(factory as { dispose(): any });
+	}
+
+	// override VS Code's default implementation of the debug hover
+	// here we match only Mock "variables", that are words starting with an '$'
+	context.subscriptions.push(vscode.languages.registerEvaluatableExpressionProvider('reti', {
+		provideEvaluatableExpression(document: vscode.TextDocument, position: vscode.Position): vscode.ProviderResult<vscode.EvaluatableExpression> {
+
+			const VARIABLE_REGEXP = /\$[a-z][a-z0-9]*/ig;
+			const line = document.lineAt(position.line).text;
+
+			let m: RegExpExecArray | null;
+			while (m = VARIABLE_REGEXP.exec(line)) {
+				const varRange = new vscode.Range(position.line, m.index, position.line, m.index + m[0].length);
+
+				if (varRange.contains(position)) {
+					return new vscode.EvaluatableExpression(varRange);
+				}
+			}
+			return undefined;
+		}
+	}));
+
+	// override VS Code's default implementation of the "inline values" feature"
+	context.subscriptions.push(vscode.languages.registerInlineValuesProvider('reti', {
+
+		provideInlineValues(document: vscode.TextDocument, viewport: vscode.Range, context: vscode.InlineValueContext): vscode.ProviderResult<vscode.InlineValue[]> {
+
+			const allValues: vscode.InlineValue[] = [];
+
+			for (let l = viewport.start.line; l <= context.stoppedLocation.end.line; l++) {
+				const line = document.lineAt(l);
+				var regExp = /\$([a-z][a-z0-9]*)/ig;	// variables are words starting with '$'
+				do {
+					var m = regExp.exec(line.text);
+					if (m) {
+						const varName = m[1];
+						const varRange = new vscode.Range(l, m.index, l, m.index + varName.length);
+
+						// some literal text
+						//allValues.push(new vscode.InlineValueText(varRange, `${varName}: ${viewport.start.line}`));
+
+						// value found via variable lookup
+						allValues.push(new vscode.InlineValueVariableLookup(varRange, varName, false));
+
+						// value determined via expression evaluation
+						//allValues.push(new vscode.InlineValueEvaluatableExpression(varRange, varName));
+					}
+				} while (m);
+			}
+
+			return allValues;
+		}
+	}));
+
+	// === START MODIFICATION [Tuvia Navon ]===
+	context.subscriptions.push(
+		vscode.commands.registerCommand('reti.showDataPathsVisualizer', async () => {
+			if (!vscode.debug.activeDebugSession || vscode.debug.activeDebugSession.type !== 'reti') {
+				vscode.window.showErrorMessage("Visualization can only be manually triggered during an active ReTI debug session.");
+				return;
+			}
+			await VisualizerPanel.createOrShow(context.extensionUri);
+		}));
+
+
+	function ensureArray(maybeArray: any): any[] {
+		if (maybeArray && typeof maybeArray === 'object' && !Array.isArray(maybeArray)) {
+			return Array.from(Object.values(maybeArray));
+		}
+		return maybeArray;
+	}
+
+	context.subscriptions.push(
+		vscode.debug.onDidReceiveDebugSessionCustomEvent(e => {
+			console.log(`[ReTI Debug] Custom Event received: ${e.event}`);
+
+			if (e.event === 'visualize') {
+				try {
+					if (!e.body) {
+						console.error("[ReTI Debug] Event body is undefined/null!");
+						return;
+					}
+					console.log("[ReTI Debug] Body keys:", Object.keys(e.body));
+
+					if (!VisualizerPanel) {
+						console.error("[ReTI Debug] CRITICAL: VisualizerPanel class is undefined! Check imports.");
+						return;
+					}
+
+					if (VisualizerPanel.currentPanel) {
+						console.log("[ReTI Debug] Panel active. Cleaning state...");
+
+						const visualizatonState = e.body as ReTIState;
+
+						if (visualizatonState.mode === 'os') {
+							visualizatonState.registers = ensureArray(visualizatonState.registers);
+							visualizatonState.sram = ensureArray(visualizatonState.sram);
+							visualizatonState.uart = ensureArray(visualizatonState.uart);
+							visualizatonState.eprom = ensureArray(visualizatonState.eprom);
+
+							console.log("[ReTI Debug] Sending update to Webview...");
+							VisualizerPanel.currentPanel.updateData({
+								...visualizatonState,
+								phase: 3,
+								showDetailedPhases: false
+							});
+							console.log("[ReTI Debug] Update sent.");
+						}
+
+					} else {
+						console.warn("[ReTI Debug] No active VisualizerPanel found. Skipping update.");
+					}
+				} catch (error) {
+					console.error("[ReTI Debug] CRASH inside visualize handler:", error);
+				}
+			}
+		})
+	);
+}
+// === END MODIFICATION [Tuvia Navon ]===
+
+class ReTIConfigurationProvider implements vscode.DebugConfigurationProvider {
+
+	/**
+	 * Massage a debug configuration just before a debug session is being launched,
+	 * e.g. add all missing attributes to the debug configuration.
+	 */
+	resolveDebugConfiguration(folder: WorkspaceFolder | undefined, config: DebugConfiguration, token?: CancellationToken): ProviderResult<DebugConfiguration> {
+
+		// if launch.json is missing or empty
+		if (!config.type && !config.request && !config.name) {
+			const editor = vscode.window.activeTextEditor;
+			if (editor && editor.document.languageId === 'reti') {
+				config.type = 'reti';
+				config.name = 'Launch';
+				config.request = 'launch';
+				config.program = '${file}';
+				config.stopOnEntry = true;
+			}
+		}
+
+		if (!config.program) {
+			return vscode.window.showInformationMessage("Cannot find a program to debug").then(_ => {
+				return undefined;	// abort launch
+			});
+		}
+
+		return config;
+	}
+}
+
+export const workspaceFileAccessor: FileAccessor = {
+	isWindows: typeof process !== 'undefined' && process.platform === 'win32',
+	async readFile(path: string): Promise<Uint8Array> {
+		let uri: vscode.Uri;
+		try {
+			uri = pathToUri(path);
+		} catch (e) {
+			return new TextEncoder().encode(`cannot read '${path}'`);
+		}
+
+		return await vscode.workspace.fs.readFile(uri);
+	},
+	async writeFile(path: string, contents: Uint8Array) {
+		await vscode.workspace.fs.writeFile(pathToUri(path), contents);
+	}
+};
+
+function pathToUri(path: string) {
+	try {
+		return vscode.Uri.file(path);
+	} catch (e) {
+		return vscode.Uri.parse(path);
+	}
+}
+
+class InlineDebugAdapterFactory implements vscode.DebugAdapterDescriptorFactory {
+
+	createDebugAdapterDescriptor(_session: vscode.DebugSession): ProviderResult<vscode.DebugAdapterDescriptor> {
+		return new vscode.DebugAdapterInlineImplementation(new ReTIDebugSession(workspaceFileAccessor));
+	}
+}

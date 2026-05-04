@@ -1,0 +1,115 @@
+body, html {
+  text-align: center;
+  background-color: #171734;
+  color: white;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+#quizTable, .table-explanation {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  color: white;
+}
+
+#quizTable td, #quizTable th, .table-explanation td, .table-explanation th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+#quizTable tr:nth-child(odd), .table-explanation tr:nth-child(odd) {
+  background-color: #343434;
+}
+
+#quizTable tr:nth-child(even), .table-explanation tr:nth-child(even) {
+  background-color: #3f3f3f;
+}
+
+#quizTable th, .table-explanation th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #0b3c5d;
+  color: white;
+}
+
+#quizTable td, .table-explanation td {
+  color: white;  
+}
+
+.check-button, #button-reload {
+  font-size: 1.15rem;
+  padding: 0.5em 0.5em;
+  margin: 5px;
+  background-color: #0b3c5d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+select.custom-select {
+  width: auto;
+  font-size: 1.15rem;
+  padding: 0.5em 0.5em;
+  background-color: #0b3c5d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-repeat: no-repeat;
+  background-position: right 0.7em top 50%;
+  background-size: 1em;
+}
+
+select.custom-select:hover {
+  opacity: 0.8;
+}
+
+select.custom-select option {
+  background-color: #3f3f3f;
+  color: white;
+}
+
+#quizTable tr:hover, .table-explanation tr:hover, .check-button:hover, #button-reload:hover {
+  opacity: 0.8;
+}
+
+.solution-input {
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 16px;
+  width: 20%;
+  max-width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #343434;
+  color: white;
+}
+
+.solution-input:hover {
+  background-color: #4d4c4c;
+}
+
+.code-cell {
+  max-width: 600px;
+  width: 30%;
+}
+
+.result-cell {
+  text-align: center;
+  width: 2%;
+}
+
+.editable {
+  display: inline-block;
+  width: 1.2ch;
+  height: max-content;
+  border-bottom: 1px solid #ccc;
+  border-radius: 2px;
+  font-size: 1em;
+  line-height: 1em;
+  vertical-align: bottom;
+  text-align: bottom;
+}
