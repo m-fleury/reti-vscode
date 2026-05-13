@@ -1,0 +1,15 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "npm: compile - Extension",
+            "type": "shell",
+            "command": "cd artifact/vscode-extension/pullich_reti_tools_vscode && npm run compile",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$tsc"
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run ReTI Extension",
+            "type": "extensionHost",
+            "request": "launch",
+            "args": [
+                "${workspaceFolder}/artifact/vscode-extension/pullich_reti_tools_vscode/sampleWorkspace",
+                "--extensionDevelopmentPath=${workspaceFolder}/artifact/vscode-extension/pullich_reti_tools_vscode"
+            ],
+            "outFiles": [
+                "${workspaceFolder}/artifact/vscode-extension/pullich_reti_tools_vscode/out/**/*.js"
+            ],
+            "preLaunchTask": "npm: compile - Extension"
+        }
+    ]
+}
